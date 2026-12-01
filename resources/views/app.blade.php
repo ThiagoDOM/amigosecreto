@@ -53,9 +53,9 @@
             $imgWidth = 1376;
             $imgHeight = 768;
         } else {
-            $metaTitle = 'GiftMatch - Amigo Secreto Online Inteligente e Grátis';
+            $metaTitle = 'Amigo Secreto Online Grátis — Sorteio no WhatsApp Sem E-mail | GiftMatch';
             $metaDesc =
-                'Organize seu Amigo Secreto no GiftMatch de forma simples, rápida e gratuita! Sorteio automático sem ninguém tirar a si mesmo, regras para casais, lista de desejos e envio direto no WhatsApp.';
+                'Organize e faça o sorteio de Amigo Secreto Online 100% grátis e sem limite de pessoas! Envie os links no WhatsApp sem exigir aplicativo, senha ou e-mail dos convidados.';
             $metaImage = url('og-home.jpg', [], $isSecure);
             $imgWidth = 1376;
             $imgHeight = 768;
@@ -64,6 +64,9 @@
 
     <title inertia>{{ $metaTitle }}</title>
     <meta name="description" content="{{ $metaDesc }}">
+    @if ($component === 'Welcome')
+        <meta name="keywords" content="amigo secreto online, sorteio amigo secreto gratis, organizar amigo secreto online, amigo secreto whatsapp, amigo oculto online sem email, sorteador amigo secreto">
+    @endif
     <link rel="canonical" href="{{ $currentUrl }}">
 
     <!-- Open Graph / Facebook / WhatsApp (Primary Crawler Target) -->
@@ -84,6 +87,26 @@
     <meta name="twitter:title" content="{{ $metaTitle }}">
     <meta name="twitter:description" content="{{ $metaDesc }}">
     <meta name="twitter:image" content="{{ $metaImage }}">
+
+    @if ($component === 'Welcome')
+        <script type="application/ld+json">
+            {
+                "@@context": "https://schema.org",
+                "@@type": "WebApplication",
+                "name": "GiftMatch - Sorteio de Amigo Secreto Online",
+                "url": "https://giftmatch.online/",
+                "applicationCategory": "SocialApplication",
+                "operatingSystem": "Web",
+                "inLanguage": "pt-BR",
+                "description": "Organize e faça o sorteio de Amigo Secreto Online 100% grátis, sem planos pagos, sem e-mail obrigatório e com envio direto no WhatsApp.",
+                "offers": {
+                    "@@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "BRL"
+                }
+            }
+        </script>
+    @endif
 
     <!-- PWA & Service Worker (Registered safely after window load without blocking render) -->
     <script>

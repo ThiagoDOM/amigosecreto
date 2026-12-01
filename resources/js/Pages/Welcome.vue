@@ -60,30 +60,43 @@ function toggleFaq(index) {
 
 const faqs = [
     {
+        q: 'O GiftMatch é realmente 100% gratuito ou tem limite de pessoas?',
+        a: 'É 100% gratuito para sempre, sem planos pagos, sem taxa surpresa na hora do sorteio e sem limite de participantes! Você pode organizar grupos com 5, 20, 50 ou mais pessoas de graça. Mantemos a plataforma gratuita através de sugestões opcionais de presentes em lojas parceiras como Shopee e Mercado Livre.',
+    },
+    {
+        q: 'Precisa do e-mail de todos os participantes para fazer o sorteio?',
+        a: 'Não! No GiftMatch o e-mail é totalmente opcional para os convidados. Você pode cadastrar ou deixar a pessoa entrar apenas com o nome e entregar o link secreto individual dela direto pelo WhatsApp, sem depender de caixa de entrada ou spam.',
+    },
+    {
+        q: 'Os participantes precisam baixar aplicativo ou criar senha?',
+        a: 'Zero aplicativos e zero senhas para convidados! Apenas quem organiza o grupo faz um acesso rápido para gerenciar o evento. Os convidados clicam no link de convite, preenchem o nome, escolhem os presentes desejados e acessam tudo direto no navegador do celular.',
+    },
+    {
         q: 'O GiftMatch envia mensagens automáticas pelo WhatsApp?',
-        a: 'Não. O GiftMatch não envia mensagens em massa e não pede acesso ao seu WhatsApp pessoal. Em vez disso, fornecemos botões práticos que abrem o seu próprio WhatsApp com a mensagem personalizada e o link exclusivo prontos para você apenas tocar em "Enviar" para cada amigo ou no grupo.',
+        a: 'Não. O GiftMatch não envia spam e não pede acesso ao seu WhatsApp pessoal. Fornecemos botões práticos que abrem o seu próprio WhatsApp com a mensagem personalizada e o link exclusivo prontos para você apenas tocar em "Enviar".',
     },
     {
-        q: 'Os participantes precisam baixar aplicativo ou criar conta com senha?',
-        a: 'Zero aplicativos e zero senhas para convidados! Apenas quem organiza cria uma conta simples para gerenciar o evento. Os convidados só precisam clicar no link de convite, preencher o nome e cadastrar seus presentes desejados. Tudo funciona direto no navegador do celular ou computador.',
+        q: 'Como funcionam as regras para casais e familiares não se tirarem?',
+        a: 'Antes de sortear, o organizador pode marcar em 1 clique quem não pode tirar quem (marido e esposa, namorados, irmãos ou colegas do mesmo setor). O algoritmo garante um sorteio válido sem falhas e sem que ninguém tire a si mesmo.',
     },
     {
-        q: 'O organizador consegue ver quem tirou quem?',
-        a: 'Para preservar a surpresa da brincadeira, cada participante recebe um link individual e exclusivo com sua revelação. No painel de administração, o organizador tem acesso aos links de cada amigo (caso alguém perca o acesso) e aos dados de suporte, mantendo a experiência segura e preservando o segredo até a revelação!',
-    },
-    {
-        q: 'Como funciona o Bilhete Secreto anônimo?',
-        a: 'Depois do sorteio, quem tirou um amigo pode enviar perguntas ou bilhetes sem se identificar (por exemplo: "qual cor você prefere?" ou "tem preferência de marca?"). O sorteado recebe a pergunta em sua tela secreta e responde ali mesmo, mantendo o anonimato garantido e ajudando a acertar no presente!',
-    },
-    {
-        q: 'Como funcionam os Temas de Amigo Secreto?',
-        a: 'Você pode criar um evento Tradicional ou temático: Amigo Chocolate, Amigo Caneca, Amigo Livro, Amigo Chinelo ou Amigo da Onça (troll/divertido). O tema é exibido no convite e oferece sugestões inteligentes de presentes sob medida para o orçamento do grupo.',
-    },
-    {
-        q: 'O GiftMatch é realmente 100% gratuito?',
-        a: 'Sim, totalmente gratuito! Você pode criar quantos grupos quiser, adicionar participantes ilimitados, definir restrições para casais, realizar sorteios e usar as listas de desejos sem pagar absolutamente nada.',
+        q: 'Como funciona o Bilhete Secreto anônimo e os Temas?',
+        a: 'Depois do sorteio, quem tirou um amigo pode enviar perguntas anônimas (ex: "qual cor prefere?") diretamente pela tela secreta. Você também pode criar eventos Tradicionais ou temáticos (Amigo Chocolate, Caneca, Livro, Chinelo ou Amigo da Onça) em qualquer época do ano.',
     },
 ];
+
+const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': faqs.map((item) => ({
+        '@type': 'Question',
+        'name': item.q,
+        'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': item.a,
+        },
+    })),
+};
 
 function goToInvite() {
     if (inviteCodeInput.value.trim()) {
@@ -145,36 +158,49 @@ function handleConfirmForget() {
 
 <template>
     <Head>
-        <title>GiftMatch - Amigo Secreto Online Inteligente</title>
-        <meta name="description" content="Organize seu Amigo Secreto no GiftMatch de forma simples, rápida e 100% gratuita! Sorteio automático sem ninguém tirar a si mesmo, regras para casais, lista de desejos e envio direto no WhatsApp." />
+        <title>Amigo Secreto Online Grátis — Sorteio no WhatsApp Sem E-mail | GiftMatch</title>
+        <meta name="description" content="Organize e faça o sorteio de Amigo Secreto Online 100% grátis e sem limite de pessoas! Envie os links no WhatsApp sem exigir aplicativo, senha ou e-mail dos convidados." />
+        <meta name="keywords" content="amigo secreto online, sorteio amigo secreto gratis, organizar amigo secreto online, amigo secreto whatsapp, amigo oculto online sem email, sorteador amigo secreto" />
+        <link rel="canonical" href="https://giftmatch.online/" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="GiftMatch" />
-        <meta property="og:title" content="GiftMatch - Amigo Secreto Online Inteligente" />
-        <meta property="og:description" content="Organize seu Amigo Secreto no GiftMatch de forma simples, rápida e 100% gratuita! Sorteio automático com regras para casais, lista de desejos e envio direto no WhatsApp." />
-        <meta property="og:image" content="/og-home.jpg" />
+        <meta property="og:title" content="Amigo Secreto Online Grátis — Sorteio no WhatsApp Sem E-mail | GiftMatch" />
+        <meta property="og:description" content="Faça seu sorteio de Amigo Secreto Online 100% grátis! Sem planos pagos, sem app e sem exigir e-mail dos participantes." />
+        <meta property="og:url" content="https://giftmatch.online/" />
+        <meta property="og:image" content="https://giftmatch.online/og-home.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="GiftMatch - Amigo Secreto Online Inteligente" />
-        <meta name="twitter:description" content="Organize seu Amigo Secreto no GiftMatch de forma simples, rápida e 100% gratuita! Sorteio automático com regras para casais, lista de desejos e envio direto no WhatsApp." />
-        <meta name="twitter:image" content="/og-home.jpg" />
+        <meta name="twitter:title" content="Amigo Secreto Online Grátis — Sorteio no WhatsApp Sem E-mail | GiftMatch" />
+        <meta name="twitter:description" content="Faça seu sorteio de Amigo Secreto Online 100% grátis! Sem planos pagos, sem app e sem exigir e-mail dos participantes." />
+        <meta name="twitter:image" content="https://giftmatch.online/og-home.jpg" />
+        <component :is="'script'" type="application/ld+json">
+            {{ JSON.stringify(faqSchema) }}
+        </component>
     </Head>
 
-    <div class="min-h-screen bg-slate-950 text-slate-100 selection:bg-rose-500 selection:text-white font-sans antialiased relative overflow-hidden flex flex-col justify-between">
+    <div class="min-h-screen min-h-dvh bg-slate-950 text-slate-100 selection:bg-rose-500 selection:text-white font-sans antialiased relative overflow-hidden flex flex-col justify-between">
         <!-- Ambient lighting (subtle & elegant) -->
         <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-rose-600/15 via-rose-500/5 to-transparent rounded-full blur-[120px] pointer-events-none"></div>
         <div class="absolute top-1/3 -right-40 w-[500px] h-[500px] bg-amber-500/10 rounded-full blur-[140px] pointer-events-none"></div>
         <div class="absolute bottom-10 -left-40 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[140px] pointer-events-none"></div>
 
         <!-- Header / Navigation -->
-        <header class="relative z-20 border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-md sticky top-0">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-                <Link :href="route('home')" class="flex items-center gap-2 transition-transform hover:scale-[1.02]">
+        <header class="relative z-20 border-b border-slate-800/80 bg-slate-950/75 backdrop-blur-md sticky top-0">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+                <Link :href="route('home')" class="flex items-center gap-2 transition-transform hover:scale-[1.02] shrink-0">
                     <ApplicationLogo />
                 </Link>
 
-                <nav class="flex items-center gap-3">
+                <nav class="flex items-center gap-2 sm:gap-3">
+                    <a
+                        href="#como-funciona"
+                        class="hidden md:inline-block px-3 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+                    >
+                        Como Funciona
+                    </a>
+
                     <Link
                         :href="route('guides.index')"
-                        class="px-3 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+                        class="px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"
                     >
                         Guias e Dicas
                     </Link>
@@ -184,7 +210,7 @@ function handleConfirmForget() {
                             :href="route('dashboard')"
                             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white transition-all shadow-md shadow-rose-900/30"
                         >
-                            <span>Meu Painel</span>
+                            <span>Meus Sorteios</span>
                             <ArrowRight class="w-4 h-4" />
                         </Link>
                     </template>
@@ -192,16 +218,16 @@ function handleConfirmForget() {
                         <Link
                             v-if="canLogin"
                             :href="route('login')"
-                            class="px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"
+                            class="px-2.5 sm:px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-colors"
                         >
                             Entrar
                         </Link>
                         <Link
                             v-if="canRegister"
                             :href="route('register')"
-                            class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-500 shadow-md shadow-rose-900/30 transition-all hover:scale-[1.02]"
+                            class="inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-rose-600 hover:bg-rose-500 shadow-md shadow-rose-900/30 transition-all hover:scale-[1.02] whitespace-nowrap"
                         >
-                            <span>Criar Conta</span>
+                            <span>Criar Sorteio Grátis</span>
                         </Link>
                     </template>
                 </nav>
@@ -260,20 +286,20 @@ function handleConfirmForget() {
                     </div>
                 </div>
 
-                <!-- Badge -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300 text-xs font-semibold mb-6 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                    <span>Sorteio de Amigo Secreto Online 100% Gratuito</span>
+                <!-- Trust Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs font-bold mb-6 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>100% Grátis para Sempre • Sem Planos Pagos • Sem E-mail Obrigatório</span>
                 </div>
 
-                <!-- Main Title -->
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white leading-tight max-w-4xl mx-auto">
-                    Organize o seu sorteio de final de ano <span class="inline-block pb-1 bg-gradient-to-r from-rose-400 via-rose-300 to-amber-300 bg-clip-text text-transparent">sem complicações</span>
+                <!-- Main SEO H1 Title -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-white leading-tight max-w-4xl mx-auto text-balance">
+                    Sorteio de Amigo Secreto Online <span class="inline-block pb-1 bg-gradient-to-r from-rose-400 via-rose-300 to-amber-300 bg-clip-text text-transparent">100% Grátis no WhatsApp</span>
                 </h1>
 
-                <!-- Subtitle -->
-                <p class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto font-normal">
-                    Crie o evento, envie o link de convite no WhatsApp e deixe cada amigo cadastrar sua lista de presentes. Simples, rápido e sem exigir cadastro dos participantes.
+                <!-- Anti-SaaS / Zero Friction Subtitle -->
+                <p class="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto font-normal text-pretty">
+                    Organize seu amigo secreto (ou amigo oculto) para família, amigos ou empresa sem pagar nada e sem limite de participantes. Ninguém precisa baixar app, criar senha ou ter e-mail — envie tudo direto no WhatsApp.
                 </p>
 
                 <!-- Primary CTAs -->
@@ -283,7 +309,7 @@ function handleConfirmForget() {
                         class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-rose-600 hover:bg-rose-500 shadow-lg shadow-rose-600/25 transition-all hover:scale-[1.01]"
                     >
                         <Gift class="w-5 h-5" />
-                        <span>Criar Amigo Secreto Grátis</span>
+                        <span>Começar Sorteio Grátis</span>
                     </Link>
 
                     <Link
@@ -291,7 +317,7 @@ function handleConfirmForget() {
                         class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-amber-300 hover:text-white bg-slate-900/90 hover:bg-slate-800 border border-amber-500/30 hover:border-amber-400/50 shadow-md transition-all hover:scale-[1.01]"
                     >
                         <Gift class="w-4 h-4 text-amber-400" />
-                        <span>Simulação Interativa</span>
+                        <span>Testar Simulação sem Cadastro</span>
                     </Link>
 
                     <a
@@ -300,6 +326,22 @@ function handleConfirmForget() {
                     >
                         <span>Como funciona</span>
                     </a>
+                </div>
+
+                <!-- Immediate "No Paywall" Reassurance Strip -->
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-400 font-medium">
+                    <span class="inline-flex items-center gap-1.5">
+                        <Check class="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <span>Não pede cartão de crédito</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <Check class="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <span>Participantes ilimitados (10, 50 ou 100+)</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <Check class="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <span>Convidados entram só com o nome</span>
+                    </span>
                 </div>
 
                 <!-- 3-Step Micro Funnel (Clarity & Friction Reduction) -->
@@ -348,22 +390,22 @@ function handleConfirmForget() {
                 </div>
 
                 <!-- Value Highlights -->
-                <div class="mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-semibold text-slate-300">
+                <div class="mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs font-semibold text-slate-300">
                     <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-800">
                         <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
-                        <span>100% Gratuito</span>
+                        <span>Grátis sem pegadinhas</span>
                     </div>
                     <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-800">
                         <Smartphone class="w-4 h-4 text-sky-400 shrink-0" />
-                        <span>Zero Aplicativos para Baixar</span>
+                        <span>Sem App e Sem Senha</span>
                     </div>
                     <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-800">
                         <MessageCircle class="w-4 h-4 text-emerald-400 shrink-0" />
-                        <span>Encaminhamento Fácil no WhatsApp</span>
+                        <span>Links Prontos para WhatsApp</span>
                     </div>
                     <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-800">
                         <ShoppingBag class="w-4 h-4 text-amber-400 shrink-0" />
-                        <span>Lista com Links e Tamanhos</span>
+                        <span>Lista de Presentes e Tamanhos</span>
                     </div>
                     <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-800">
                         <Sliders class="w-4 h-4 text-rose-400 shrink-0" />
@@ -372,17 +414,59 @@ function handleConfirmForget() {
                 </div>
             </section>
 
+            <!-- Anti-SaaS Free Guarantee & Transparency Section -->
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+                <div class="rounded-3xl bg-gradient-to-br from-emerald-950/35 via-slate-900/95 to-slate-900 border border-emerald-500/25 p-6 sm:p-8 shadow-xl">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7 space-y-3">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                <ShieldCheck class="w-4 h-4 text-emerald-400" />
+                                <span>Sem Planos Pagos • R$ 0,00 para Sempre</span>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold font-display text-white">
+                                Tudo liberado de graça — sem trava depois do cadastro
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed text-pretty">
+                                Sabe aqueles sites que deixam você cadastrar todo mundo e depois cobram para liberar o sorteio ou limitar acima de 5 pessoas? <strong class="text-white">Aqui não existe isso.</strong> O GiftMatch se mantém 100% gratuito apenas exibindo sugestões opcionais de presentes em lojas parceiras (Shopee e Mercado Livre).
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-5 rounded-2xl bg-slate-950/70 border border-slate-800 p-4 sm:p-5 space-y-2.5 text-xs">
+                            <div class="font-bold text-slate-200 uppercase tracking-wider text-[11px] pb-1 border-b border-slate-800">
+                                Incluso gratuitamente em todo evento:
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-200">
+                                <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+                                <span>Participantes e grupos ilimitados o ano todo</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-200">
+                                <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+                                <span>Sorteio sem e-mail obrigatório para convidados</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-200">
+                                <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+                                <span>Bloqueio de casais e familiares sem custo extra</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-slate-200">
+                                <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
+                                <span>Lista de desejos, tamanhos e Bilhete Secreto</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Feature Cards Section -->
             <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <div class="text-center max-w-2xl mx-auto mb-10">
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20 mb-3">
-                        Diferenciais do GiftMatch
+                        Feito para Qualquer Pessoa Usar
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-extrabold font-display text-white">
-                        Tudo pensado para o sorteio perfeito
+                        Por que organizar seu amigo secreto aqui?
                     </h2>
                     <p class="mt-2 text-slate-400 text-xs sm:text-sm">
-                        Simplicidade para quem organiza e uma experiência incrível para cada participante.
+                        Fácil para quem organiza na firma, família ou turma, e sem burocracia para quem participa.
                     </p>
                 </div>
 
@@ -392,9 +476,9 @@ function handleConfirmForget() {
                         <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
                             <MessageCircle class="w-5 h-5" />
                         </div>
-                        <h3 class="text-base sm:text-lg font-bold font-display text-white">Encaminhamento Fácil no WhatsApp</h3>
+                        <h3 class="text-base sm:text-lg font-bold font-display text-white">Sorteio Direto no WhatsApp</h3>
                         <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                            Nada de sistemas que cobram ou pedem acesso ao seu WhatsApp. O GiftMatch gera botões que abrem mensagens já formatadas para você encaminhar em 1 clique para o grupo ou em particular.
+                            Não precisa do e-mail de ninguém! O GiftMatch cria links individuais secretos e mensagens prontas para você enviar em 1 clique no WhatsApp para cada pessoa, sem ninguém descobrir quem tirou quem.
                         </p>
                     </div>
 
@@ -403,9 +487,9 @@ function handleConfirmForget() {
                         <div class="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
                             <ShoppingBag class="w-5 h-5" />
                         </div>
-                        <h3 class="text-base sm:text-lg font-bold font-display text-white">Lista com Links e Tamanhos</h3>
+                        <h3 class="text-base sm:text-lg font-bold font-display text-white">Lista de Presentes e Tamanhos</h3>
                         <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                            Chega de errar no presente! Cada amigo cadastra links reais de lojas (Shopee, Mercado Livre, Amazon), tamanhos de calçado e roupa, o que mais adora e preferências para evitar.
+                            Chega de errar no presente! Cada amigo informa o que gostaria de ganhar (com links da Shopee, Mercado Livre ou qualquer loja), numeração de roupa e calçado, gostos e alergias.
                         </p>
                     </div>
 
@@ -436,9 +520,9 @@ function handleConfirmForget() {
                         <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
                             <Smartphone class="w-5 h-5" />
                         </div>
-                        <h3 class="text-base sm:text-lg font-bold font-display text-white">Zero Apps e Zero Burocracia</h3>
+                        <h3 class="text-base sm:text-lg font-bold font-display text-white">Zero Apps e Zero E-mail Obrigatório</h3>
                         <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                            Os participantes não precisam baixar nada na Play Store nem criar senhas chatas que todo mundo esquece. Tudo funciona 100% no navegador de qualquer celular ou computador.
+                            Os convidados não baixam nada na Play Store, não criam senha e nem precisam informar e-mail. Tudo funciona na hora no navegador de qualquer celular ou computador.
                         </p>
                     </div>
 
@@ -504,10 +588,10 @@ function handleConfirmForget() {
                 <!-- Call to action card -->
                 <div class="mt-14 p-8 sm:p-10 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-5">
                     <h3 class="text-xl sm:text-2xl font-bold font-display text-white">
-                        Pronto para organizar seu amigo secreto?
+                        Pronto para sortear seu amigo secreto de graça?
                     </h3>
                     <p class="text-slate-400 text-xs sm:text-sm max-w-xl mx-auto">
-                        Crie seu grupo gratuitamente em menos de 2 minutos e comece a convidar os amigos.
+                        Sem mensalidade, sem cartão e sem limite de participantes. Crie seu grupo em menos de 2 minutos!
                     </p>
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
                         <Link
@@ -515,14 +599,14 @@ function handleConfirmForget() {
                             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-500 shadow-md shadow-rose-900/30 transition-all hover:scale-[1.01]"
                         >
                             <Gift class="w-4 h-4" />
-                            <span>Começar Agora Gratuitamente</span>
+                            <span>Criar Sorteio 100% Grátis</span>
                         </Link>
                         <Link
                             :href="route('simulation')"
                             class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-bold text-amber-300 hover:text-white bg-slate-800/90 hover:bg-slate-800 border border-amber-500/30 hover:border-amber-400/60 shadow-md shadow-amber-950/20 transition-all hover:scale-[1.01]"
                         >
                             <Gift class="w-4 h-4 text-amber-400" />
-                            <span>Simular como Convidado</span>
+                            <span>Testar Simulação sem Cadastro</span>
                         </Link>
                     </div>
                 </div>

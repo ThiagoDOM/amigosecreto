@@ -134,10 +134,10 @@ const submit = () => {
             <div class="lg:col-span-7 p-6 sm:p-8 xl:p-10 flex flex-col justify-center">
                 <div class="mb-6">
                     <h2 class="text-xl sm:text-2xl font-black font-display text-white">
-                        Criar Conta Grátis
+                        Comece seu Amigo Secreto Grátis
                     </h2>
                     <p class="text-xs text-slate-400 mt-1">
-                        Cadastre-se como organizador em segundos e crie seu evento.
+                        Crie seu acesso rápido de organizador — sem planos pagos, sem cartão e sem limite de pessoas. (Convidados não precisam criar conta!)
                     </p>
                 </div>
 
