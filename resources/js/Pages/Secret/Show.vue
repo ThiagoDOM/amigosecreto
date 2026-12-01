@@ -39,6 +39,7 @@ import {
     CheckCircle2,
     Clock,
     Eye,
+    EyeOff,
     LogOut,
     AlertTriangle,
     ShieldCheck,
@@ -77,6 +78,8 @@ const props = defineProps({
 const page = usePage();
 const isRevealed = ref(props.participant.is_revealed);
 const isOpening = ref(false);
+const activeSection = ref('friend'); // 'friend' | 'my_list' | 'notes'
+const hideSecretFriendName = ref(false);
 const showEditWishlistModal = ref(false);
 const showGiftSuggestionsModal = ref(false);
 const copiedPageLink = ref(false);
@@ -159,6 +162,31 @@ const wishlistForm = useForm({
 
 const validWishlistCount = computed(() => {
     return wishlistForm.wishlist.filter((item) => Boolean(item?.title?.trim())).length;
+});
+
+const myWishlistCount = computed(() => {
+    return parseWishlist(props.participant.wishlist).filter((item) => Boolean(item?.title?.trim())).length;
+});
+
+const secretFriendWishlistCount = computed(() => {
+    return parseWishlist(props.secret_friend?.wishlist).filter((item) => Boolean(item?.title?.trim())).length;
+});
+
+const hasSecretFriendPreferences = computed(() => {
+    return Boolean(
+        props.secret_friend?.clothing_size ||
+        props.secret_friend?.shoe_size ||
+        props.secret_friend?.likes ||
+        props.secret_friend?.dislikes
+    );
+});
+
+const unansweredQuestionsCount = computed(() => {
+    return (props.received_questions || []).filter((q) => !q.answer).length;
+});
+
+const totalQuestionsCount = computed(() => {
+    return (props.sent_questions?.length || 0) + (props.received_questions?.length || 0);
 });
 
 function syncWishlistFormFromProps() {
@@ -1167,9 +1195,9 @@ onMounted(() => {
                 </div>
             </div>
 
-            <!-- Banner: Ativar Notificações se pendente -->
+            <!-- Banner: Ativar Notificações se pendente (apenas antes do sorteio) -->
             <div
-                v-if="!notificationsEnabled && notificationSupported"
+                v-if="!event.is_drawn && !notificationsEnabled && notificationSupported"
                 class="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs backdrop-blur-sm animate-in fade-in"
             >
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -1190,224 +1218,367 @@ onMounted(() => {
                 </button>
             </div>
 
-            <!-- Greeting Card -->
-            <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-8 shadow-2xl backdrop-blur-xl space-y-4">
+            <!-- Compact Greeting & Event Info Card -->
+            <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-6 shadow-2xl backdrop-blur-xl space-y-3.5">
                 <div class="flex items-center justify-between flex-wrap gap-2">
-                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 shrink-0">
-                        Espaço Exclusivo
-                    </div>
-
-                    <span class="text-xs text-slate-300 font-medium truncate max-w-full">
-                        Evento: <strong class="text-white">{{ event.title }}</strong>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30 shrink-0">
+                        {{ event.title }}
                     </span>
-                </div>
 
-                <h1 class="text-2xl sm:text-4xl font-black font-display text-white">
-                    Olá, <span class="inline-block pb-1 bg-gradient-to-r from-rose-400 to-amber-300 bg-clip-text text-transparent">{{ participant.name }}</span>!
-                </h1>
-
-                <!-- Event Details Pills -->
-                <div class="pt-2 flex flex-wrap gap-2 text-xs">
-                    <div v-if="event.theme" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border font-bold" :class="currentTheme.badgeClass">
-                        <span>{{ currentTheme.emoji }}</span>
-                        <span>Tema: {{ currentTheme.label }}</span>
-                    </div>
-
-                    <div v-if="event.budget_limit" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-800 text-slate-100 border border-slate-700 font-bold">
-                        <DollarSign class="w-3.5 h-3.5 text-emerald-400" />
-                        Valor sugerido: {{ formatCurrency(event.budget_limit) }}
-                    </div>
-
-                    <div v-if="event.event_date" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-800 text-slate-100 border border-slate-700 font-bold">
-                        <Calendar class="w-3.5 h-3.5 text-rose-400" />
-                        Confraternização: {{ formatDate(event.event_date) }}
-                    </div>
-
-                    <div v-if="event.location" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-800 text-slate-100 border border-slate-700 font-bold">
-                        <MapPin class="w-3.5 h-3.5 text-indigo-400" />
-                        {{ event.location }}
-                    </div>
-                </div>
-            </div>
-
-            <!-- DRAW STATUS 1: Event NOT yet drawn -->
-            <div
-                v-if="!event.is_drawn"
-                class="rounded-3xl bg-slate-900/90 border border-slate-800 p-6 sm:p-12 text-center shadow-2xl backdrop-blur-xl space-y-5"
-            >
-                <div class="w-20 h-20 rounded-3xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mx-auto shadow-inner">
-                    <Lock class="w-10 h-10 animate-pulse-slow" />
-                </div>
-
-                <div class="space-y-2">
-                    <h2 class="text-2xl font-bold font-display text-white">
-                        O sorteio ainda não foi realizado
-                    </h2>
-                    <p class="text-sm text-slate-300 max-w-md mx-auto leading-relaxed font-medium">
-                        O organizador (<strong class="text-white">{{ event.organizer_name }}</strong>) ainda está recebendo as confirmações dos participantes. Assim que o sorteio acontecer, acesse este mesmo link para descobrir quem você tirou!
-                    </p>
-                </div>
-
-                <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <button
+                        v-if="event.is_drawn && isRevealed && unansweredQuestionsCount > 0"
                         type="button"
-                        @click="showOnboardingSaveModal = true"
-                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold text-white bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 hover:from-rose-500 hover:to-amber-400 shadow-lg shadow-rose-950/40 transition-all hover:scale-[1.02] cursor-pointer"
+                        @click="activeSection = 'notes'"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition-colors cursor-pointer animate-pulse"
                     >
-                        <Bookmark class="w-4 h-4 text-amber-300" />
-                        <span>Como Salvar Meu Link e Programar Lembrete</span>
+                        <MessageCircle class="w-3.5 h-3.5" />
+                        <span>{{ unansweredQuestionsCount }} bilhete{{ unansweredQuestionsCount > 1 ? 's' : '' }} para responder</span>
                     </button>
                 </div>
 
-                <div class="pt-2 flex items-center justify-center gap-4 text-xs text-slate-400 font-semibold">
-                    <span>Participantes confirmados até agora: <strong class="text-rose-400">{{ event.participants_count }}</strong></span>
+                <h1 class="text-2xl sm:text-3xl font-black font-display text-white">
+                    Olá, <span class="inline-block pb-0.5 bg-gradient-to-r from-rose-400 to-amber-300 bg-clip-text text-transparent">{{ participant.name }}</span>!
+                </h1>
+
+                <!-- Event Details Pills -->
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <div v-if="event.theme" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl border font-semibold" :class="currentTheme.badgeClass">
+                        <span>{{ currentTheme.emoji }}</span>
+                        <span>{{ currentTheme.label }}</span>
+                    </div>
+
+                    <div v-if="event.budget_limit" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-800/90 text-slate-200 border border-slate-700 font-semibold">
+                        <DollarSign class="w-3.5 h-3.5 text-emerald-400" />
+                        <span>Sugerido: {{ formatCurrency(event.budget_limit) }}</span>
+                    </div>
+
+                    <div v-if="event.event_date" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-800/90 text-slate-200 border border-slate-700 font-semibold">
+                        <Calendar class="w-3.5 h-3.5 text-rose-400" />
+                        <span>{{ formatDate(event.event_date) }}</span>
+                    </div>
+
+                    <div v-if="event.location" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-800/90 text-slate-200 border border-slate-700 font-semibold">
+                        <MapPin class="w-3.5 h-3.5 text-indigo-400" />
+                        <span>{{ event.location }}</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- DRAW STATUS 2: Event IS drawn -->
-            <div v-else class="space-y-8">
-                <!-- NOT REVEALED YET: Interactive 3D Gift Box Animation -->
-                <div
-                    v-if="!isRevealed"
-                    class="rounded-3xl bg-gradient-to-br from-rose-950/40 via-slate-900 to-amber-950/40 border border-rose-500/30 p-6 sm:p-12 text-center shadow-2xl backdrop-blur-xl space-y-6"
+            <!-- Main Navigation Tabs (Separates "Who I Drew" vs "My Wishlist" vs "Secret Notes") -->
+            <div
+                role="tablist"
+                aria-label="Seções do seu amigo secreto"
+                class="p-1.5 rounded-2xl bg-slate-900/95 border border-slate-800 shadow-lg grid gap-1.5"
+                :class="event.is_drawn && isRevealed ? 'grid-cols-3' : 'grid-cols-2'"
+            >
+                <button
+                    type="button"
+                    role="tab"
+                    :aria-selected="activeSection === 'friend'"
+                    @click="activeSection = 'friend'"
+                    class="min-h-[44px] px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    :class="activeSection === 'friend'
+                        ? 'bg-gradient-to-r from-rose-600 to-rose-500 text-white shadow-md shadow-rose-950/40'
+                        : 'text-slate-300 hover:text-white hover:bg-slate-800/70'"
                 >
+                    <Lock v-if="!event.is_drawn" class="w-3.5 h-3.5 shrink-0" />
+                    <Gift v-else class="w-3.5 h-3.5 shrink-0" />
+                    <span class="truncate">
+                        {{ !event.is_drawn ? 'Sorteio' : (!isRevealed ? 'Revelar Amigo' : 'Quem eu tirei') }}
+                    </span>
+                </button>
+
+                <button
+                    type="button"
+                    role="tab"
+                    :aria-selected="activeSection === 'my_list'"
+                    @click="activeSection = 'my_list'"
+                    class="min-h-[44px] px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    :class="activeSection === 'my_list'
+                        ? 'bg-gradient-to-r from-rose-600 to-rose-500 text-white shadow-md shadow-rose-950/40'
+                        : 'text-slate-300 hover:text-white hover:bg-slate-800/70'"
+                >
+                    <Heart class="w-3.5 h-3.5 shrink-0" />
+                    <span class="truncate">Minha Lista</span>
+                    <span
+                        class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold leading-none"
+                        :class="activeSection === 'my_list'
+                            ? 'bg-white/20 text-white'
+                            : (myWishlistCount === 0 ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-300')"
+                    >
+                        {{ myWishlistCount > 0 ? myWishlistCount : '0' }}
+                    </span>
+                </button>
+
+                <button
+                    v-if="event.is_drawn && isRevealed"
+                    type="button"
+                    role="tab"
+                    :aria-selected="activeSection === 'notes'"
+                    @click="activeSection = 'notes'"
+                    class="min-h-[44px] px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    :class="activeSection === 'notes'
+                        ? 'bg-gradient-to-r from-rose-600 to-rose-500 text-white shadow-md shadow-rose-950/40'
+                        : 'text-slate-300 hover:text-white hover:bg-slate-800/70'"
+                >
+                    <MessageCircle class="w-3.5 h-3.5 shrink-0" />
+                    <span class="truncate">Bilhetes</span>
+                    <span
+                        v-if="unansweredQuestionsCount > 0"
+                        class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold leading-none bg-amber-400 text-slate-950 animate-pulse"
+                    >
+                        {{ unansweredQuestionsCount }}
+                    </span>
+                    <span
+                        v-else-if="totalQuestionsCount > 0"
+                        class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold leading-none"
+                        :class="activeSection === 'notes' ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-300'"
+                    >
+                        {{ totalQuestionsCount }}
+                    </span>
+                </button>
+            </div>
+
+            <!-- TAB 1: Sorteio / Quem Eu Tirei -->
+            <template v-if="activeSection === 'friend'">
+                <!-- DRAW STATUS 1: Event NOT yet drawn -->
+                <div
+                    v-if="!event.is_drawn"
+                    class="rounded-3xl bg-slate-900/90 border border-slate-800 p-6 sm:p-10 text-center shadow-2xl backdrop-blur-xl space-y-5"
+                >
+                    <div class="w-20 h-20 rounded-3xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mx-auto shadow-inner">
+                        <Lock class="w-10 h-10 animate-pulse-slow" />
+                    </div>
+
                     <div class="space-y-2">
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                            Sorteio Finalizado!
-                        </div>
-                        <h2 class="text-3xl font-extrabold font-display text-white">
-                            Seu Amigo Secreto já foi sorteado!
+                        <h2 class="text-2xl font-bold font-display text-white">
+                            O sorteio ainda não foi realizado
                         </h2>
-                        <p class="text-sm text-slate-200 max-w-sm mx-auto font-medium">
-                            Toque no presente misterioso abaixo para desembrulhar e descobrir quem é.
+                        <p class="text-sm text-slate-300 max-w-md mx-auto leading-relaxed font-medium">
+                            O organizador (<strong class="text-white">{{ event.organizer_name }}</strong>) ainda está recebendo as confirmações. Assim que o sorteio acontecer, acesse este mesmo link para ver quem você tirou!
                         </p>
                     </div>
 
-                    <!-- Interactive Gift Box Button -->
-                    <div class="py-4 flex flex-col items-center justify-center gap-5">
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
                         <button
+                            v-if="myWishlistCount === 0"
                             type="button"
-                            @click="revealFriend"
-                            :disabled="isOpening"
-                            aria-label="Abrir e revelar amigo secreto"
-                            class="group relative focus:outline-none transition-transform duration-300 active:scale-95 cursor-pointer disabled:cursor-wait"
+                            @click="activeSection = 'my_list'"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold text-white bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 hover:from-rose-500 hover:to-amber-400 shadow-lg shadow-rose-950/40 transition-all cursor-pointer"
                         >
-                            <!-- Glow effect -->
-                            <div class="absolute inset-0 bg-gradient-to-r from-rose-500 to-amber-500 rounded-3xl blur-2xl opacity-40 group-hover:opacity-75 transition-opacity"></div>
-
-                            <!-- Gift Box Container -->
-                            <div 
-                                class="relative w-44 h-44 rounded-3xl bg-gradient-to-tr from-rose-600 via-rose-500 to-amber-500 p-1 shadow-2xl flex items-center justify-center"
-                                :class="{ 'animate-bounce': isOpening, 'animate-float': !isOpening }"
-                            >
-                                <div class="w-full h-full bg-slate-900 rounded-[22px] flex flex-col items-center justify-center p-4 relative overflow-hidden">
-                                    <!-- Ribbon Vertical -->
-                                    <div class="absolute top-0 bottom-0 w-8 bg-amber-400 shadow-md"></div>
-                                    <!-- Ribbon Horizontal -->
-                                    <div class="absolute left-0 right-0 h-8 bg-amber-400 shadow-md"></div>
-
-                                    <!-- Bow Ribbon on top -->
-                                    <div class="relative z-10 w-16 h-16 rounded-full bg-amber-400 border-4 border-amber-300 shadow-xl flex items-center justify-center">
-                                        <Gift class="w-8 h-8 text-rose-700" />
-                                    </div>
-                                </div>
-                            </div>
+                            <Heart class="w-4 h-4" />
+                            <span>Preencher Minha Lista de Presentes</span>
                         </button>
 
-                        <!-- Explicit Action Button (100% reliable for all mobile/touch devices) -->
-                        <div class="space-y-2 text-center w-full max-w-xs">
+                        <button
+                            type="button"
+                            @click="showOnboardingSaveModal = true"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold text-slate-100 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all cursor-pointer"
+                        >
+                            <Bookmark class="w-4 h-4 text-amber-300" />
+                            <span>Como Salvar Meu Link</span>
+                        </button>
+                    </div>
+
+                    <div class="pt-2 flex items-center justify-center gap-4 text-xs text-slate-400 font-semibold">
+                        <span>Participantes confirmados até agora: <strong class="text-rose-400">{{ event.participants_count }}</strong></span>
+                    </div>
+                </div>
+
+                <!-- DRAW STATUS 2: Event IS drawn -->
+                <div v-else class="space-y-6">
+                    <!-- NOT REVEALED YET: Interactive 3D Gift Box Animation -->
+                    <div
+                        v-if="!isRevealed"
+                        class="rounded-3xl bg-gradient-to-br from-rose-950/40 via-slate-900 to-amber-950/40 border border-rose-500/30 p-6 sm:p-12 text-center shadow-2xl backdrop-blur-xl space-y-6"
+                    >
+                        <div class="space-y-2">
+                            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                Sorteio Finalizado!
+                            </div>
+                            <h2 class="text-3xl font-extrabold font-display text-white">
+                                Seu Amigo Secreto já foi sorteado!
+                            </h2>
+                            <p class="text-sm text-slate-200 max-w-sm mx-auto font-medium">
+                                Toque no presente misterioso abaixo para desembrulhar e descobrir quem é.
+                            </p>
+                        </div>
+
+                        <!-- Interactive Gift Box Button -->
+                        <div class="py-4 flex flex-col items-center justify-center gap-5">
                             <button
                                 type="button"
                                 @click="revealFriend"
                                 :disabled="isOpening"
-                                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-bold text-sm sm:text-base shadow-xl shadow-rose-950/40 border border-white/10 transition-all active:scale-95 cursor-pointer disabled:opacity-75 disabled:cursor-wait"
+                                aria-label="Abrir e revelar amigo secreto"
+                                class="group relative focus:outline-none transition-transform duration-300 active:scale-95 cursor-pointer disabled:cursor-wait"
                             >
-                                <Gift class="w-5 h-5 shrink-0" />
-                                <span>{{ isOpening ? 'Abrindo Presente...' : 'Toque para Revelar Agora' }}</span>
+                                <!-- Glow effect -->
+                                <div class="absolute inset-0 bg-gradient-to-r from-rose-500 to-amber-500 rounded-3xl blur-2xl opacity-40 group-hover:opacity-75 transition-opacity"></div>
+
+                                <!-- Gift Box Container -->
+                                <div 
+                                    class="relative w-44 h-44 rounded-3xl bg-gradient-to-tr from-rose-600 via-rose-500 to-amber-500 p-1 shadow-2xl flex items-center justify-center"
+                                    :class="{ 'animate-bounce': isOpening, 'animate-float': !isOpening }"
+                                >
+                                    <div class="w-full h-full bg-slate-900 rounded-[22px] flex flex-col items-center justify-center p-4 relative overflow-hidden">
+                                        <!-- Ribbon Vertical -->
+                                        <div class="absolute top-0 bottom-0 w-8 bg-amber-400 shadow-md"></div>
+                                        <!-- Ribbon Horizontal -->
+                                        <div class="absolute left-0 right-0 h-8 bg-amber-400 shadow-md"></div>
+
+                                        <!-- Bow Ribbon on top -->
+                                        <div class="relative z-10 w-16 h-16 rounded-full bg-amber-400 border-4 border-amber-300 shadow-xl flex items-center justify-center">
+                                            <Gift class="w-8 h-8 text-rose-700" />
+                                        </div>
+                                    </div>
+                                </div>
                             </button>
-                            <p class="text-xs text-slate-400 flex items-center justify-center gap-1.5 font-medium">
-                                <PartyPopper class="w-4 h-4 text-amber-400 shrink-0" />
-                                <span>Toque no presente ou no botão para descobrir</span>
-                            </p>
+
+                            <!-- Explicit Action Button (100% reliable for all mobile/touch devices) -->
+                            <div class="space-y-2 text-center w-full max-w-xs">
+                                <button
+                                    type="button"
+                                    @click="revealFriend"
+                                    :disabled="isOpening"
+                                    class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-bold text-sm sm:text-base shadow-xl shadow-rose-950/40 border border-white/10 transition-all active:scale-95 cursor-pointer disabled:opacity-75 disabled:cursor-wait"
+                                >
+                                    <Gift class="w-5 h-5 shrink-0" />
+                                    <span>{{ isOpening ? 'Abrindo Presente...' : 'Toque para Revelar Agora' }}</span>
+                                </button>
+                                <p class="text-xs text-slate-400 flex items-center justify-center gap-1.5 font-medium">
+                                    <PartyPopper class="w-4 h-4 text-amber-400 shrink-0" />
+                                    <span>Toque no presente ou no botão para descobrir</span>
+                                </p>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- ALREADY REVEALED: Friend details card with celebration -->
-                <div
-                    v-else
-                    class="rounded-3xl bg-gradient-to-br from-rose-900/40 via-slate-900 to-emerald-950/40 border border-emerald-500/30 p-5 sm:p-8 shadow-2xl backdrop-blur-xl space-y-6"
-                >
-                    <!-- Header -->
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
-                            Revelado com Sucesso!
-                        </div>
+                    <!-- ALREADY REVEALED: Friend details card with celebration -->
+                    <template v-else>
+                        <div class="rounded-3xl bg-gradient-to-br from-rose-900/35 via-slate-900 to-emerald-950/35 border border-emerald-500/30 p-5 sm:p-7 shadow-2xl backdrop-blur-xl space-y-6">
+                            <!-- Card Top Actions (Privacy Toggle + Confetti) -->
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
+                                    <span>Seu Amigo Secreto</span>
+                                </div>
 
-                        <button
-                            @click="fireCelebrationConfetti"
-                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-100 transition-colors shrink-0 whitespace-nowrap cursor-pointer active:scale-95"
-                        >
-                            <PartyPopper class="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                            <span>Soltar Confetes</span>
-                        </button>
-                    </div>
+                                <div class="flex items-center gap-2">
+                                    <button
+                                        type="button"
+                                        @click="hideSecretFriendName = !hideSecretFriendName"
+                                        :aria-label="hideSecretFriendName ? 'Mostrar nome do amigo secreto' : 'Ocultar nome do amigo secreto'"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer"
+                                        title="Ocultar ou mostrar o nome caso alguém esteja olhando sua tela"
+                                    >
+                                        <Eye v-if="hideSecretFriendName" class="w-3.5 h-3.5 text-amber-400" />
+                                        <EyeOff v-else class="w-3.5 h-3.5 text-slate-400" />
+                                        <span>{{ hideSecretFriendName ? 'Mostrar' : 'Ocultar' }}</span>
+                                    </button>
 
-                    <!-- Big Secret Friend Reveal Name -->
-                    <div class="text-center py-6 space-y-2">
-                        <div class="text-sm font-bold uppercase tracking-wider text-rose-300">
-                            Você tirou:
-                        </div>
-                        <div class="inline-block max-w-full text-4xl sm:text-5xl font-black font-display text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-300 to-pink-400 tracking-tight leading-normal pt-1 pb-3 text-glow">
-                            {{ secret_friend?.name }}
-                        </div>
-                        <p class="text-xs text-slate-300 pt-1 font-medium">
-                            Shh! 🤫 Guarde este segredo a sete chaves até o dia da festa!
-                        </p>
-                    </div>
-
-                    <!-- Secret Friend Wishlist & Info with Links -->
-                    <div class="space-y-4 pt-2 border-t border-slate-800">
-                        <h3 class="text-sm font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
-                            <Gift class="w-4 h-4 text-rose-400" />
-                            Lista de Presentes de {{ secret_friend?.name }}
-                        </h3>
-
-                        <!-- Structured Wishlist Display with Links -->
-                        <WishlistDisplay :wishlist="secret_friend?.wishlist" />
-
-                        <!-- Sizes -->
-                        <div class="grid grid-cols-2 gap-3 text-xs pt-1">
-                            <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700">
-                                <div class="font-bold text-slate-300 mb-0.5">Tamanho de Roupa</div>
-                                <div class="text-base font-bold text-white">{{ secret_friend?.clothing_size || '-' }}</div>
+                                    <button
+                                        type="button"
+                                        @click="fireCelebrationConfetti"
+                                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-100 transition-colors shrink-0 whitespace-nowrap cursor-pointer active:scale-95"
+                                    >
+                                        <PartyPopper class="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                                        <span class="hidden sm:inline">Confetes</span>
+                                    </button>
+                                </div>
                             </div>
 
-                            <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700">
-                                <div class="font-bold text-slate-300 mb-0.5">Tamanho de Calçado</div>
-                                <div class="text-base font-bold text-white">{{ secret_friend?.shoe_size || '-' }}</div>
+                            <!-- Big Secret Friend Reveal Name -->
+                            <div class="text-center py-4 space-y-2 rounded-2xl bg-slate-950/45 border border-slate-800/70 px-4">
+                                <div class="text-xs font-bold uppercase tracking-wider text-rose-300">
+                                    Você tirou:
+                                </div>
+                                <div
+                                    v-if="!hideSecretFriendName"
+                                    class="inline-block max-w-full text-3xl sm:text-5xl font-black font-display text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-300 to-pink-400 tracking-tight leading-normal pt-0.5 pb-1 text-glow break-words"
+                                >
+                                    {{ secret_friend?.name }}
+                                </div>
+                                <div v-else class="py-2">
+                                    <span class="inline-block px-5 py-2 rounded-2xl bg-slate-800 text-slate-400 font-mono text-xl sm:text-2xl tracking-widest select-none border border-slate-700">
+                                        ••••••••••••
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-400 font-medium">
+                                    {{ hideSecretFriendName ? 'Modo discreto ativado. Toque em "Mostrar" para revelar.' : 'Shh! Guarde este segredo até o dia da festa!' }}
+                                </p>
                             </div>
-                        </div>
 
-                        <!-- Likes & Dislikes -->
-                        <div v-if="secret_friend?.likes" class="p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-800/60 text-xs">
-                            <div class="font-bold text-emerald-300 mb-1 flex items-center gap-1.5">
-                                <Heart class="w-3.5 h-3.5 text-emerald-400" />
-                                O que adora:
+                            <!-- Secret Friend Wishlist -->
+                            <div class="space-y-3.5 pt-2 border-t border-slate-800">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                                        <Gift class="w-4 h-4 text-rose-400 shrink-0" />
+                                        <span>O que {{ hideSecretFriendName ? 'ele(a)' : secret_friend?.name }} quer ganhar</span>
+                                    </h3>
+                                    <span v-if="secretFriendWishlistCount > 0" class="text-[11px] font-semibold text-slate-400 shrink-0">
+                                        {{ secretFriendWishlistCount }} {{ secretFriendWishlistCount === 1 ? 'item' : 'itens' }}
+                                    </span>
+                                </div>
+
+                                <WishlistDisplay
+                                    :wishlist="secret_friend?.wishlist"
+                                    :show-search-suggestions="true"
+                                    :empty-text="(hideSecretFriendName ? 'Seu amigo secreto' : (secret_friend?.name || 'Seu amigo')) + ' ainda não adicionou presentes na lista.'"
+                                />
                             </div>
-                            <div class="text-emerald-100 font-medium leading-relaxed">{{ secret_friend?.likes }}</div>
-                        </div>
 
-                        <div v-if="secret_friend?.dislikes" class="p-3.5 rounded-2xl bg-rose-950/40 border border-rose-800/60 text-xs">
-                            <div class="font-bold text-rose-300 mb-1 flex items-center gap-1.5">
-                                <ThumbsDown class="w-3.5 h-3.5 text-rose-400" />
-                                Não gosta / Alergias:
+                            <!-- Sizes & Preferences (Only show what's filled, cleanly grouped) -->
+                            <div v-if="hasSecretFriendPreferences" class="space-y-3 pt-2 border-t border-slate-800/80">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">
+                                    Medidas e preferências
+                                </h4>
+
+                                <div v-if="secret_friend?.clothing_size || secret_friend?.shoe_size" class="grid grid-cols-2 gap-3 text-xs">
+                                    <div v-if="secret_friend?.clothing_size" class="p-3 rounded-2xl bg-slate-800/80 border border-slate-700">
+                                        <div class="font-semibold text-slate-400 mb-0.5">Tamanho de roupa</div>
+                                        <div class="text-base font-bold text-white">{{ secret_friend.clothing_size }}</div>
+                                    </div>
+
+                                    <div v-if="secret_friend?.shoe_size" class="p-3 rounded-2xl bg-slate-800/80 border border-slate-700">
+                                        <div class="font-semibold text-slate-400 mb-0.5">Tamanho de calçado</div>
+                                        <div class="text-base font-bold text-white">{{ secret_friend.shoe_size }}</div>
+                                    </div>
+                                </div>
+
+                                <div v-if="secret_friend?.likes" class="p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-800/60 text-xs">
+                                    <div class="font-bold text-emerald-300 mb-1 flex items-center gap-1.5">
+                                        <Heart class="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                                        <span>O que adora:</span>
+                                    </div>
+                                    <div class="text-emerald-100 font-medium leading-relaxed">{{ secret_friend.likes }}</div>
+                                </div>
+
+                                <div v-if="secret_friend?.dislikes" class="p-3.5 rounded-2xl bg-rose-950/40 border border-rose-800/60 text-xs">
+                                    <div class="font-bold text-rose-300 mb-1 flex items-center gap-1.5">
+                                        <ThumbsDown class="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                                        <span>Não gosta / Alergias:</span>
+                                    </div>
+                                    <div class="text-rose-100 font-medium leading-relaxed">{{ secret_friend.dislikes }}</div>
+                                </div>
                             </div>
-                            <div class="text-rose-100 font-medium leading-relaxed">{{ secret_friend?.dislikes }}</div>
-                        </div>
 
-                        <!-- Standalone Action Button to Open Ideal Gift Suggestions Modal -->
-                        <div class="pt-2">
+                            <!-- Helpful Prompt to Ask Anonymously -->
+                            <div class="p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                                <div class="text-slate-300">
+                                    <span class="font-semibold text-white">Ficou com dúvida sobre o presente?</span>
+                                    <span class="block text-[11px] text-slate-400 mt-0.5">Pergunte de forma 100% anônima sem revelar quem você é.</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    @click="activeSection = 'notes'"
+                                    class="self-start sm:self-auto shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition-colors cursor-pointer"
+                                >
+                                    <MessageCircle class="w-3.5 h-3.5" />
+                                    <span>Mandar Bilhete</span>
+                                </button>
+                            </div>
+
+                            <!-- Standalone Action Button to Open Ideal Gift Suggestions Modal -->
                             <button
                                 id="btn-open-ideal-gifts"
                                 @click="showGiftSuggestionsModal = true"
@@ -1415,57 +1586,84 @@ onMounted(() => {
                                 class="w-full flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 hover:from-amber-400 hover:via-rose-400 hover:to-pink-400 text-slate-950 font-black shadow-lg shadow-rose-500/25 transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer text-sm sm:text-base border border-amber-300/40"
                             >
                                 <ShoppingBag class="w-5 h-5 shrink-0 text-slate-950" />
-                                <span>Ver Produtos Ideais para {{ secret_friend?.name }}</span>
+                                <span>Ver Ideias de Presentes para {{ hideSecretFriendName ? 'seu Amigo' : secret_friend?.name }}</span>
                             </button>
+                        </div>
+
+                        <!-- Affiliate Recommendations (Shopee & Mercado Livre) -->
+                        <AffiliateRecommendations :friend-name="hideSecretFriendName ? '' : secret_friend?.name" />
+                    </template>
+                </div>
+            </template>
+
+            <!-- TAB 2: Minha Lista de Presentes -->
+            <template v-else-if="activeSection === 'my_list'">
+                <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-7 shadow-2xl backdrop-blur-xl space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-slate-800/80">
+                        <div class="space-y-1">
+                            <h2 class="text-base sm:text-lg font-bold font-display text-white flex items-center gap-2">
+                                <Heart class="w-4 h-4 text-rose-500 shrink-0" />
+                                <span>Sua Própria Lista de Presentes</span>
+                            </h2>
+                            <p class="text-xs text-slate-300 font-medium leading-relaxed">
+                                É exatamente isso que quem tirou você vê. Você pode alterar a qualquer momento!
+                            </p>
+                        </div>
+
+                        <button
+                            @click="openEditWishlistModal"
+                            type="button"
+                            class="self-start sm:self-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 transition-all shadow-md shadow-rose-950/30 cursor-pointer whitespace-nowrap active:scale-95"
+                        >
+                            <Edit class="w-3.5 h-3.5" />
+                            <span>Editar Minha Lista</span>
+                        </button>
+                    </div>
+
+                    <!-- Structured display of participant's own wishlist (NO shopping buttons here) -->
+                    <WishlistDisplay
+                        :wishlist="participant.wishlist"
+                        :show-search-suggestions="false"
+                        empty-text="Você ainda não cadastrou nenhum presente. Clique em 'Editar Minha Lista' para adicionar!"
+                    />
+
+                    <!-- Participant's Own Saved Preferences -->
+                    <div class="pt-4 border-t border-slate-800/80 space-y-3">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">
+                            Suas medidas e preferências
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                            <div class="p-3 rounded-2xl bg-slate-950/60 border border-slate-800">
+                                <span class="text-slate-400 block text-[11px]">Tamanho de roupa</span>
+                                <strong class="text-white text-sm">{{ participant.clothing_size || 'Não informado' }}</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-950/60 border border-slate-800">
+                                <span class="text-slate-400 block text-[11px]">Tamanho de calçado</span>
+                                <strong class="text-white text-sm">{{ participant.shoe_size || 'Não informado' }}</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-950/60 border border-slate-800">
+                                <span class="text-slate-400 block text-[11px]">O que você adora</span>
+                                <strong class="text-white">{{ participant.likes || 'Não informado' }}</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-slate-950/60 border border-slate-800">
+                                <span class="text-slate-400 block text-[11px]">Não gosta / Alergias</span>
+                                <strong class="text-white">{{ participant.dislikes || 'Nenhuma informada' }}</strong>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </template>
 
-            <!-- Bilhete Secreto / Chat Anônimo (Apenas após o sorteio ser realizado e o amigo ser revelado) -->
-            <SecretNotesChat
-                v-if="event.is_drawn && isRevealed"
-                :participant-token="participant.token"
-                :friend-name="secret_friend?.name || 'seu Amigo Secreto'"
-                :sent-questions="sent_questions"
-                :received-questions="received_questions"
-            />
-
-            <!-- Affiliate Recommendations (Shopee & Mercado Livre) -->
-            <AffiliateRecommendations :friend-name="secret_friend?.name" />
-
-            <!-- Participant's OWN Wishlist Box (Can be edited anytime) -->
-            <div class="rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-8 shadow-2xl backdrop-blur-xl space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-3 border-b border-slate-800/80">
-                    <div class="space-y-1">
-                        <h3 class="text-base sm:text-lg font-bold font-display text-white flex items-center gap-2">
-                            <Heart class="w-4 h-4 text-rose-500 shrink-0" />
-                            <span>Sua Própria Lista de Presentes</span>
-                        </h3>
-                        <p class="text-xs text-slate-300 font-medium leading-relaxed">
-                            Isso é o que quem tirou você está vendo. Você pode atualizar a qualquer momento!
-                        </p>
-                    </div>
-
-                    <button
-                        @click="openEditWishlistModal"
-                        type="button"
-                        class="self-start sm:self-auto shrink-0 inline-flex items-center justify-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold text-slate-100 bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 shadow-sm cursor-pointer whitespace-nowrap active:scale-95"
-                    >
-                        <Edit class="w-3.5 h-3.5 text-rose-400" />
-                        <span>Editar Minha Lista</span>
-                    </button>
-                </div>
-
-                <!-- Structured display of participant's own wishlist -->
-                <WishlistDisplay :wishlist="participant.wishlist" />
-
-                <div class="pt-2 flex flex-wrap gap-4 text-slate-300 text-xs border-t border-slate-700/60 font-medium">
-                    <span>Roupa: <strong class="text-white">{{ participant.clothing_size || '-' }}</strong></span>
-                    <span>Calçado: <strong class="text-white">{{ participant.shoe_size || '-' }}</strong></span>
-                    <span v-if="participant.likes">Adora: <strong class="text-white">{{ participant.likes }}</strong></span>
-                </div>
-            </div>
+            <!-- TAB 3: Bilhetes Secretos -->
+            <template v-else-if="activeSection === 'notes' && event.is_drawn && isRevealed">
+                <SecretNotesChat
+                    :participant-token="participant.token"
+                    :friend-name="secret_friend?.name || 'seu Amigo Secreto'"
+                    :sent-questions="sent_questions"
+                    :received-questions="received_questions"
+                />
+            </template>
 
             <!-- Promoção da Plataforma / Crie Seu Próprio Amigo Secreto -->
             <div class="rounded-3xl bg-gradient-to-br from-rose-950/40 via-slate-900/90 to-amber-950/40 border border-rose-500/30 p-6 sm:p-7 shadow-xl space-y-4 text-center sm:text-left sm:flex sm:items-center sm:justify-between sm:space-y-0 gap-6">
