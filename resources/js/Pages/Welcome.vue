@@ -674,7 +674,7 @@ function handleConfirmForget() {
                         :href="route('guides.index')"
                         class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-rose-400 hover:text-rose-300 transition-colors shrink-0"
                     >
-                        <span>Ver todos os 14 guias</span>
+                        <span>Ver todos os 18 guias</span>
                         <ArrowRight class="w-4 h-4" />
                     </Link>
                 </div>

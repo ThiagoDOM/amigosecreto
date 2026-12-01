@@ -14,7 +14,7 @@ class GuidesTest extends TestCase
         $response->assertStatus(200);
         $response->assertInertia(fn ($page) => $page
             ->component('Guides/Index')
-            ->has('guides', 14)
+            ->has('guides', 18)
             ->has('categories')
         );
     }
@@ -78,6 +78,7 @@ class GuidesTest extends TestCase
         $content = $response->getContent();
 
         $this->assertStringContainsString('https://giftmatch.online/guias', $content);
+        $this->assertStringContainsString('https://giftmatch.online/simulacao', $content);
         $this->assertStringContainsString('https://giftmatch.online/guias/como-organizar-amigo-secreto-online', $content);
         $this->assertStringContainsString('https://giftmatch.online/guias/ideias-presentes-amigo-secreto-ate-50-reais', $content);
 
@@ -87,4 +88,3 @@ class GuidesTest extends TestCase
         }
     }
 }
-

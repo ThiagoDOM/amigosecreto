@@ -84,6 +84,7 @@ Route::get('/sitemap.xml', function (GuideService $guideService) {
     $corePages = [
         ['loc' => $baseUrl.'/', 'priority' => '1.0', 'changefreq' => 'daily', 'lastmod' => date('Y-m-d')],
         ['loc' => $baseUrl.'/guias', 'priority' => '0.9', 'changefreq' => 'daily', 'lastmod' => date('Y-m-d')],
+        ['loc' => $baseUrl.'/simulacao', 'priority' => '0.8', 'changefreq' => 'monthly', 'lastmod' => '2026-12-01'],
         ['loc' => $baseUrl.'/register', 'priority' => '0.8', 'changefreq' => 'monthly', 'lastmod' => '2026-10-23'],
         ['loc' => $baseUrl.'/login', 'priority' => '0.4', 'changefreq' => 'monthly', 'lastmod' => '2026-10-23'],
         ['loc' => $baseUrl.'/termos-de-uso', 'priority' => '0.5', 'changefreq' => 'monthly', 'lastmod' => '2026-10-23'],

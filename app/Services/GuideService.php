@@ -83,7 +83,7 @@ class GuideService
     }
 
     /**
-     * Raw repository of all 14 comprehensive guides.
+     * Raw repository of all 18 comprehensive guides.
      *
      * @return array<int, array<string, mixed>>
      */
@@ -1080,7 +1080,332 @@ Evite pedir apenas um único item super específico. Uma boa lista contém de 3 
 
 <h2 id="links-diretos" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">4. Como usar Links de Lojas Online no GiftMatch</h2>
 <p class="text-slate-300 leading-relaxed mb-4">
-No editor de listas do GiftMatch, você pode colar os links diretos dos produtos na Amazon, Mercado Livre, Shopee ou Magazine Luiza. Ao clicar, quem tirou você vai direto para a página de compra com o preço e a foto do produto, garantindo que o modelo e a cor cheguem exatamente como você sonhou!
+No editor de listas do GiftMatch, você pode colar os links diretos dos produtos na Shopee, Mercado Livre ou qualquer loja online. Ao clicar, quem tirou você vai direto para a página de compra com o preço e a foto do produto, garantindo que o modelo e a cor cheguem exatamente como você sonhou!
+</p>
+',
+            ],
+            [
+                'slug' => 'amigo-oculto-online-gratis-sem-email',
+                'title' => 'Amigo Oculto Online Grátis: Como Fazer o Sorteio no WhatsApp (Sem E-mail)',
+                'meta_title' => 'Amigo Oculto Online Grátis — Sorteio no WhatsApp Sem E-mail',
+                'meta_description' => 'Faça o sorteio do seu Amigo Oculto Online 100% grátis! Envie os links individuais pelo WhatsApp sem exigir aplicativo, senha ou e-mail dos convidados.',
+                'excerpt' => 'Procurando como fazer sorteio de Amigo Oculto online sem pagar nada e sem exigir e-mail ou aplicativo dos amigos? Veja o guia completo para organizar pelo WhatsApp.',
+                'category' => 'Organização',
+                'icon' => 'Share2',
+                'read_time' => '7 min de leitura',
+                'published_at' => '2026-12-01',
+                'updated_at' => '2026-12-01',
+                'keywords' => [
+                    'amigo oculto online',
+                    'sorteio amigo oculto gratis',
+                    'amigo oculto whatsapp',
+                    'amigo oculto sem email',
+                    'sorteador amigo oculto online',
+                ],
+                'table_of_contents' => [
+                    ['id' => 'oculto-vs-secreto', 'title' => '1. Amigo Oculto e Amigo Secreto são a mesma coisa?'],
+                    ['id' => 'sem-limites-gratis', 'title' => '2. 100% Grátis e Sem Limite de Participantes'],
+                    ['id' => 'sem-email-whatsapp', 'title' => '3. Como sortear Amigo Oculto sem e-mail no WhatsApp'],
+                    ['id' => 'regras-familias', 'title' => '4. Evitando que casais e parentes se tirem'],
+                    ['id' => 'dicas-sucesso', 'title' => '5. Checklist rápido antes do sorteio'],
+                ],
+                'content' => '
+<p class="lead text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
+Quer organizar um <strong>amigo oculto online grátis</strong> para a família, grupo da escola ou colegas do trabalho sem precisar baixar aplicativo nem correr atrás do e-mail de todo mundo? Você está no lugar certo. O GiftMatch foi desenhado justamente para resolver os maiores perrengues do sorteio digital.
+</p>
+
+<h2 id="oculto-vs-secreto" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">1. Amigo Oculto e Amigo Secreto são a mesma coisa?</h2>
+<p class="text-slate-300 leading-relaxed mb-4">
+Sim! Dependendo da região do Brasil (especialmente Rio de Janeiro, Minas Gerais, Espírito Santo, Nordeste e parte do Sul), a brincadeira tradicional de fim de ano, Páscoa ou confraternização é chamada de <strong>Amigo Oculto</strong>. Em outros estados, predomina o nome <strong>Amigo Secreto</strong>. As regras, o sorteio aleatório e a troca de presentes funcionam exatamente da mesma forma.
+</p>
+
+<h2 id="sem-limites-gratis" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">2. 100% Grátis e Sem Limite de Participantes</h2>
+<p class="text-slate-300 leading-relaxed mb-4">
+Muitas pessoas ficam desconfiadas ao usar sorteadores online porque alguns sites deixam cadastrar os amigos e, na hora do sorteio, cobram taxa ou limitam o grupo a poucas pessoas. No <strong>GiftMatch</strong> não existem planos pagos:
+</p>
+<ul class="list-disc list-inside space-y-2 text-slate-300 ml-2 mb-6">
+    <li><strong>Participantes ilimitados:</strong> funcione igual para 5, 25 ou 80 pessoas da empresa.</li>
+    <li><strong>Zero mensalidades ou cartão de crédito:</strong> todo o sorteio, lista de desejos e bilhete anônimo são gratuitos para sempre.</li>
+    <li><strong>Sem pegadinhas:</strong> o site se mantém no ar exibindo apenas sugestões opcionais de lojas parceiras (Shopee e Mercado Livre) dentro das listas de presentes.</li>
+</ul>
+
+<h2 id="sem-email-whatsapp" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">3. Como sortear Amigo Oculto sem e-mail no WhatsApp</h2>
+<p class="text-slate-300 leading-relaxed mb-4">
+O maior motivo de atraso no amigo oculto é depender de e-mail — sempre tem alguém cujo convite cai no spam ou que não lembra a senha da própria conta. Aqui o processo é direto no mensageiro que todo mundo usa:
+</p>
+<ol class="list-decimal list-inside space-y-2 text-slate-300 ml-2 mb-6">
+    <li>Crie seu evento gratuitamente informando nome do grupo, data e faixa de valor sugerida.</li>
+    <li>Envie o link único de convite no grupo do WhatsApp. Cada participante entra escrevendo apenas o <strong>nome</strong> (o e-mail fica 100% opcional!).</li>
+    <li>Se preferir, você mesmo pode cadastrar os nomes rapidamente pelo seu painel.</li>
+    <li>Clique em <strong>Realizar Sorteio</strong> e encaminhe os links individuais secretos para cada amigo no WhatsApp com 1 toque, sem ninguém descobrir quem tirou quem.</li>
+</ol>
+
+<h2 id="regras-familias" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">4. Evitando que casais e parentes se tirem</h2>
+<p class="text-slate-300 leading-relaxed mb-4">
+Antes de apertar o botão do sorteio, marque com 1 clique as restrições entre marido e esposa, namorados, pais e filhos ou colegas da mesma equipe. O algoritmo do GiftMatch garante matematicamente um sorteio válido em que todos dão e recebem exatamente um presente sem repetir nem travar.
+</p>
+
+<h2 id="dicas-sucesso" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">5. Checklist rápido antes do sorteio</h2>
+<ul class="list-disc list-inside space-y-2 text-slate-300 ml-2 mb-6">
+    <li>Defina um teto de valor claro (ex: R$ 50 ou R$ 100) para evitar presentes muito desiguais.</li>
+    <li>Peça para todos preencherem os tamanhos de roupa, calçado e ideias de presentes na própria página.</li>
+    <li>Use o <strong>Bilhete Secreto Anônimo</strong> depois do sorteio caso queira perguntar a cor favorita do seu amigo oculto sem revelar sua identidade!</li>
+</ul>
+',
+            ],
+            [
+                'slug' => 'mensagens-convite-amigo-secreto-whatsapp',
+                'title' => '15 Mensagens Prontas de Convite para Amigo Secreto no WhatsApp (Copiar e Colar)',
+                'meta_title' => 'Mensagens e Convites Prontos de Amigo Secreto para WhatsApp',
+                'meta_description' => 'Copie e cole 15 modelos prontos de convite para amigo secreto no WhatsApp: família, amigos, trabalho, Amigo Chocolate e lembretes pós-sorteio.',
+                'excerpt' => 'Não sabe como chamar a galera no grupo? Separamos 15 textos prontos e divertidos para convidar, lembrar o valor e avisar do sorteio no WhatsApp.',
+                'category' => 'Organização',
+                'icon' => 'MessageCircle',
+                'read_time' => '7 min de leitura',
+                'published_at' => '2026-12-01',
+                'updated_at' => '2026-12-01',
+                'keywords' => [
+                    'mensagem convite amigo secreto whatsapp',
+                    'texto amigo secreto whatsapp',
+                    'convite amigo oculto pronto',
+                    'frase para chamar amigo secreto',
+                ],
+                'table_of_contents' => [
+                    ['id' => 'modelos-familia', 'title' => '1. Convites Carinhosos para Família'],
+                    ['id' => 'modelos-amigos', 'title' => '2. Mensagens Divertidas para Turma e Amigos'],
+                    ['id' => 'modelos-empresa', 'title' => '3. Textos Profissionais para Trabalho e Empresa'],
+                    ['id' => 'modelos-tematicos', 'title' => '4. Convites para Amigo Chocolate, Caneca e Onça'],
+                    ['id' => 'modelos-lembrete', 'title' => '5. Lembretes Pós-Sorteio e Lista de Presentes'],
+                ],
+                'content' => '
+<p class="lead text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
+Organizar a brincadeira começa pelo convite certo no grupo do WhatsApp! Uma mensagem clara, com valor definido e link fácil de clicar garante que todo mundo participe rápido — especialmente quando ninguém precisa baixar aplicativo nem criar senha.
+</p>
+
+<h2 id="modelos-familia" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">1. Convites Carinhosos para Família</h2>
+<div class="space-y-3 mb-6">
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 1 (Clássico de Família):</strong><br>
+        🎁 Pessoal, chegou a hora do nosso Amigo Secreto da Família! Vamos combinar o valor máximo de R$ [VALOR] e a troca será no dia [DATA]. Não precisa baixar aplicativo nem ter e-mail: é só clicar no link abaixo, colocar seu nome e anotar o que gostaria de ganhar: [LINK]
+    </div>
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 2 (Com Aviso de Casais):</strong><br>
+        ❤️ Bora fazer nosso Amigo Secreto este ano! Valor sugerido até R$ [VALOR]. Podem ficar tranquilos que já configurei no sistema para casais não se tirarem! Entrem por aqui até [DATA_LIMITE]: [LINK]
+    </div>
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 3 (Para Parentes de Longe):</strong><br>
+        ✨ Mesmo quem está longe pode participar do nosso Amigo Oculto! Cada um coloca a lista de desejos com link de loja direto no site e todo mundo recebe no WhatsApp quem tirou. Clique aqui para entrar: [LINK]
+    </div>
+</div>
+
+<h2 id="modelos-amigos" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">2. Mensagens Divertidas para Turma e Amigos</h2>
+<div class="space-y-3 mb-6">
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 4 (Descontraído):</strong><br>
+        🚨 ATENÇÃO GRUPO! Está oficialmente aberto o Amigo Secreto da turma! Teto do presente: R$ [VALOR] (quem der meia sem ninguém pedir vai pagar prenda 😂). Coloque sua lista de presentes aqui em 30 segundos: [LINK]
+    </div>
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 5 (Sem Desculpas):</strong><br>
+        🎉 Sem desculpa de "não sei mexer em app"! Esse link abre direto no navegador, não pede senha e nem e-mail. Só entrar, colocar seu nome e escolher seus presentes até R$ [VALOR]: [LINK]
+    </div>
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 6 (Curto e Direto):</strong><br>
+        🎁 Amigo Secreto marcado para [DATA] • Valor: R$ [VALOR] • Local: [LOCAL]. Confirme sua vaga e sua lista de desejos aqui: [LINK]
+    </div>
+</div>
+
+<h2 id="modelos-empresa" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">3. Textos Profissionais para Trabalho e Empresa</h2>
+<div class="space-y-3 mb-6">
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 7 (Formal e Organizado):</strong><br>
+        Olá, equipe! Para celebrar nossa confraternização no dia [DATA], organizamos nosso Amigo Secreto com valor sugerido de R$ [VALOR]. A participação é opcional. Quem quiser participar pode confirmar o nome e sugestões de presente até [DATA_LIMITE] pelo link: [LINK]
+    </div>
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 8 (Equipe Descontraída):</strong><br>
+        Pessoal do setor! Bora fazer nossa troca de presentes dia [DATA]? Valor combinado de R$ [VALOR]. Preencham os gostos e tamanhos de roupa no link para ninguém errar na escolha: [LINK]
+    </div>
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 9 (Com Chat Anônimo):</strong><br>
+        Nosso Amigo Secreto já está no ar! Depois do sorteio você pode até mandar perguntas anônimas para descobrir o estilo do colega sem revelar quem você é. Entre por aqui: [LINK]
+    </div>
+</div>
+
+<h2 id="modelos-tematicos" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">4. Convites para Amigo Chocolate, Caneca e Onça</h2>
+<div class="space-y-3 mb-6">
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 10 (Amigo Chocolate):</strong><br>
+        🍫 Alô formigas de plantão! Nosso Amigo Chocolate será dia [DATA], valor sugerido R$ [VALOR]. Não esqueçam de avisar no cadastro se preferem ao leite, amargo, branco ou se têm intolerância à lactose! Link: [LINK]
+    </div>
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 11 (Amigo Caneca):</strong><br>
+        ☕ Para deixar o cafezinho mais estiloso: vem aí o nosso Amigo Caneca! Valor mínimo/máximo de R$ [VALOR]. Escolha seus estilos favoritos no link: [LINK]
+    </div>
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 12 (Amigo da Onça):</strong><br>
+        🐆 Preparem o bom humor! Nosso Amigo da Onça será dia [DATA] com presentes engraçados de até R$ [VALOR] (lembrando: zoeira com respeito!). Entre para o sorteio: [LINK]
+    </div>
+</div>
+
+<h2 id="modelos-lembrete" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">5. Lembretes Pós-Sorteio e Lista de Presentes</h2>
+<div class="space-y-3 mb-6">
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 13 (Última Chamada Antes de Sortear):</strong><br>
+        ⏰ Último aviso! Vou realizar o sorteio hoje às [HORA]. Quem ainda não colocou o nome no link corre que ainda dá tempo: [LINK]
+    </div>
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 14 (Cobrança Amigável de Lista):</strong><br>
+        👀 Pessoal, o sorteio já foi feito! Entrem no link secreto de vocês e preencham a lista de presentes + tamanhos para facilitar a vida de quem tirou vocês!
+    </div>
+    <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong>Modelo 15 (Automático no GiftMatch):</strong><br>
+        Dica: ao criar seu evento no <strong>GiftMatch</strong>, você nem precisa digitar nada — o sistema já monta o convite completo com data, local, tema e valor prontinho para enviar no WhatsApp com 1 clique!
+    </div>
+</div>
+',
+            ],
+            [
+                'slug' => 'ideias-presentes-amigo-secreto-ate-30-reais',
+                'title' => '35 Ideias de Presentes de Amigo Secreto até R$ 30 (Bons e Baratos)',
+                'meta_title' => '35 Presentes de Amigo Secreto até R$ 30 (Criativos e Baratos)',
+                'meta_description' => 'Não sabe o que comprar gastando pouco? Veja 35 ideias criativas de presentes de amigo secreto até R$ 30 que realmente agradam na família, escola e trabalho.',
+                'excerpt' => 'Valor apertado não significa presente sem graça! Confira 35 opções úteis, criativas e acessíveis até R$ 30 para surpreender sem pesar no bolso.',
+                'category' => 'Presentes',
+                'icon' => 'ShoppingBag',
+                'read_time' => '7 min de leitura',
+                'published_at' => '2026-12-01',
+                'updated_at' => '2026-12-01',
+                'keywords' => [
+                    'presente amigo secreto ate 30 reais',
+                    'lembrancinha amigo secreto barato',
+                    'ideias presente 30 reais amigo oculto',
+                    'presente barato amigo secreto trabalho',
+                ],
+                'table_of_contents' => [
+                    ['id' => 'como-acertar-barato', 'title' => '1. O segredo para um presente de R$ 30 parecer caro'],
+                    ['id' => 'papelaria-escritorio', 'title' => '2. Escritório, Papelaria e Dia a Dia'],
+                    ['id' => 'doces-gourmet', 'title' => '3. Comidinhas, Café e Chocolates'],
+                    ['id' => 'autocuidado-casa', 'title' => '4. Casa, Autocuidado e Bem-Estar'],
+                    ['id' => 'tecnologia-lazer', 'title' => '5. Acessórios de Celular e Lazer'],
+                ],
+                'content' => '
+<p class="lead text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
+Em grupos grandes de empresa, escola ou família numerosa, estipular um teto de <strong>até R$ 30</strong> é a forma mais justa de todo mundo participar sem pesar no orçamento. A boa notícia? Com criatividade, é totalmente possível dar um presente útil e bonito nessa faixa.
+</p>
+
+<h2 id="como-acertar-barato" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">1. O segredo para um presente de R$ 30 parecer caro</h2>
+<p class="text-slate-300 leading-relaxed mb-4">
+Evite bugigangas de plástico sem utilidade que vão direto para o fundo da gaveta. Prefira itens consumíveis de boa qualidade (doces, cafés, hidratantes) ou objetos práticos de uso diário — e capriche na embalagem com um bilhetinho escrito à mão!
+</p>
+
+<h2 id="papelaria-escritorio" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">2. Escritório, Papelaria e Dia a Dia</h2>
+<ul class="list-disc list-inside space-y-2 text-slate-300 ml-2 mb-6">
+    <li>Caderno pautado ou planner capa dura estiloso</li>
+    <li>Caneca de porcelana lisa ou temática divertida</li>
+    <li>Kit com marca-textos em tons pastel</li>
+    <li>Mousepad ergonômico minimalista ou colorido</li>
+    <li>Porta-retrato elegante com design moderno</li>
+    <li>Apoio dobrável para celular na mesa</li>
+    <li>Necessaire compacta para bolsa ou mochila</li>
+</ul>
+
+<h2 id="doces-gourmet" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">3. Comidinhas, Café e Chocolates</h2>
+<ul class="list-disc list-inside space-y-2 text-slate-300 ml-2 mb-6">
+    <li>Caixa de Ferrero Rocher (8 ou 12 unidades) ou Raffaello</li>
+    <li>Mini panetone trufado ou brownie artesanal embalado</li>
+    <li>Pacote de café especial moído (250g) ou cápsulas compatíveis</li>
+    <li>Lata de biscoitos amanteigados importados</li>
+    <li>Kit de chás gourmet variados (sachês ou infusor)</li>
+    <li>Pote de doce de leite artesanal ou geleia especial</li>
+    <li>Barra de chocolate 70% cacau com castanhas</li>
+</ul>
+
+<h2 id="autocuidado-casa" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">4. Casa, Autocuidado e Bem-Estar</h2>
+<ul class="list-disc list-inside space-y-2 text-slate-300 ml-2 mb-6">
+    <li>Creme hidratante para mãos (Natura, O Boticário ou Granado)</li>
+    <li>Vela aromática pequena em potinho de vidro</li>
+    <li>Kit com 2 ou 3 máscaras faciais de skincare</li>
+    <li>Sabonete líquido ou barra em caixa presenteável</li>
+    <li>Squeeze / garrafa esportiva livre de BPA (600ml a 1L)</li>
+    <li>Suculenta ou mini cacto em vasinho decorativo</li>
+    <li>Protetor labial + álcool em gel perfumado de bolsa</li>
+    <li>Jogo de porta-copos divertidos (cortiça, silicone ou MDF)</li>
+    <li>Meias divertidas estampadas (cano médio ou sapatilha)</li>
+</ul>
+
+<h2 id="tecnologia-lazer" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">5. Acessórios de Celular e Lazer</h2>
+<ul class="list-disc list-inside space-y-2 text-slate-300 ml-2 mb-6">
+    <li>Cabo carregador reforçado em nylon (USB-C ou Lightning)</li>
+    <li>Baralho clássico resistente à água ou UNO</li>
+    <li>Cubo mágico profissional 3x3</li>
+    <li>Livro de bolso (bolso/pocket) ou edição promocional de best-seller</li>
+    <li>Chaveiro criativo (personagens, couro ou abridor de garrafas)</li>
+    <li>PopSocket / suporte de dedo magnético para celular</li>
+    <li>Organizador de cabos e fios para mochila</li>
+    <li>Quebra-cabeça compacto (100 a 500 peças)</li>
+    <li>Luminária LED USB flexível para notebook ou leitura</li>
+    <li>Mini ventilador USB portátil para mesa</li>
+    <li>Fita LED decorativa pequena USB</li>
+    <li>Vale-presente de R$ 25 ou R$ 30 (Uber, iFood, Google Play ou Steam)</li>
+</ul>
+',
+            ],
+            [
+                'slug' => 'amigo-chinelo-como-organizar-regras-ideias',
+                'title' => 'Amigo Chinelo (Amigo Havaianas): Regras, Como Medir Sem Erro e Ideias',
+                'meta_title' => 'Amigo Chinelo (Amigo Havaianas): Regras e Dicas de Organização',
+                'meta_description' => 'Aprenda como organizar um Amigo Chinelo divertido! Dicas de numeração sem errar, modelos que fazem sucesso, dinâmicas de revelação e sorteio grátis no WhatsApp.',
+                'excerpt' => 'Descontraído, útil e impossível de não usar! Veja como organizar um Amigo Chinelo (ou Amigo Havaianas) sem errar o número do pé de ninguém.',
+                'category' => 'Temáticos',
+                'icon' => 'Sparkles',
+                'read_time' => '6 min de leitura',
+                'published_at' => '2026-12-01',
+                'updated_at' => '2026-12-01',
+                'keywords' => [
+                    'amigo chinelo',
+                    'amigo havaianas regras',
+                    'amigo secreto de chinelo',
+                    'como organizar amigo chinelo',
+                ],
+                'table_of_contents' => [
+                    ['id' => 'por-que-chinelo', 'title' => '1. Por que o Amigo Chinelo faz tanto sucesso?'],
+                    ['id' => 'regra-numeracao', 'title' => '2. Como acertar o número do calçado (Regra de Ouro)'],
+                    ['id' => 'estilos-modelos', 'title' => '3. Tipos de chinelos que todo mundo ama ganhar'],
+                    ['id' => 'valores-dicas', 'title' => '4. Faixas de valor e extras criativos'],
+                ],
+                'content' => '
+<p class="lead text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
+O <strong>Amigo Chinelo</strong> (também conhecido como <em>Amigo Havaianas</em>) virou febre no Brasil inteiro para confraternizações de verão, praia, família e amigos. Afinal, quem não usa chinelo em casa, no churrasco ou nas férias?
+</p>
+
+<h2 id="por-que-chinelo" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">1. Por que o Amigo Chinelo faz tanto sucesso?</h2>
+<p class="text-slate-300 leading-relaxed mb-4">
+Ao contrário de enfeites que acabam encostados, um chinelo novo tem 100% de utilidade, possui preço previsível (normalmente entre R$ 35 e R$ 80 dependendo do modelo) e permite brincar com cores, estampas, times, personagens ou versões slide mais confortáveis.
+</p>
+
+<h2 id="regra-numeracao" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">2. Como acertar o número do calçado (Regra de Ouro)</h2>
+<p class="text-slate-300 leading-relaxed mb-4">
+O único ponto de atenção do Amigo Chinelo é a numeração dupla clássica das marcas brasileiras (ex: 37/38, 39/40, 41/42). Para ninguém ficar com o calcanhar para fora ou o chinelo gigante:
+</p>
+<ul class="list-disc list-inside space-y-2 text-slate-300 ml-2 mb-6">
+    <li>No convite do <strong>GiftMatch</strong>, já existe o campo dedicado de <strong>Tamanho de Calçado</strong>. Peça para cada participante preencher exatamente qual numeração dupla costuma comprar (ex: "Uso tênis 40, mas chinelo prefiro 41/42").</li>
+    <li>Indique no campo "O que adora" ou "Detalhes" se prefere tira tradicional (fina ou larga) ou modelo slide (de enfiar o pé).</li>
+    <li>Guarde a notinha de troca ou peça na loja etiqueta de troca rápida caso o modelo específico tenha forma menor.</li>
+</ul>
+
+<h2 id="estilos-modelos" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">3. Tipos de chinelos que todo mundo ama ganhar</h2>
+<ul class="list-disc list-inside space-y-2 text-slate-300 ml-2 mb-6">
+    <li><strong>Clássicos minimalistas:</strong> cores neutras (preto, branco, marinho, bege) que combinam com tudo.</li>
+    <li><strong>Tira fina (Slim / Feminina):</strong> delicados e disponíveis em tons metálicos, terrosos ou vibrantes.</li>
+    <li><strong>Estampados / Cultura Pop:</strong> desenhos de séries, filmes, praia, artistas ou florais.</li>
+    <li><strong>Modelo Slide / Nuvem (EVA macio):</strong> super em alta pelo conforto absurdo para usar dentro de casa.</li>
+</ul>
+
+<h2 id="valores-dicas" class="text-xl sm:text-2xl font-bold font-display text-white mt-8 mb-4">4. Faixas de valor e extras criativos</h2>
+<p class="text-slate-300 leading-relaxed mb-4">
+Se o grupo estipular um valor um pouco maior (por exemplo R$ 70 a R$ 90), vale combinar o chinelo básico com um mimo complementar: um par de meias divertidas (para quem ama usar meia com slide), um protetor solar de bolso ou um chocolate amarrado na fita da sacola!
+</p>
+<p class="text-slate-300 leading-relaxed mb-4">
+Ao criar seu evento no GiftMatch, basta escolher o tema <strong>Amigo Chinelo</strong> — todos os convidados já recebem o convite tematizado e ainda contam com sugestões de modelos direto para a numeração cadastrada.
 </p>
 ',
             ],
