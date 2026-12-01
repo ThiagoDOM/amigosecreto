@@ -43,7 +43,8 @@ import {
     AlertTriangle,
     ShieldCheck,
     ShoppingBag,
-    Sparkles
+    Sparkles,
+    Loader2
 } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -140,13 +141,39 @@ const currentUrl = computed(() => {
     return typeof window !== 'undefined' ? window.location.href : route('secret.show', props.participant.token);
 });
 
+function normalizeWishlistItems(rawWishlist) {
+    return parseWishlist(rawWishlist).map((item) => ({
+        title: item?.title || '',
+        url: item?.url || '',
+        notes: item?.notes || '',
+    }));
+}
+
 const wishlistForm = useForm({
-    wishlist: parseWishlist(props.participant.wishlist),
+    wishlist: normalizeWishlistItems(props.participant.wishlist),
     clothing_size: props.participant.clothing_size || '',
     shoe_size: props.participant.shoe_size || '',
     likes: props.participant.likes || '',
     dislikes: props.participant.dislikes || '',
 });
+
+const validWishlistCount = computed(() => {
+    return wishlistForm.wishlist.filter((item) => Boolean(item?.title?.trim())).length;
+});
+
+function syncWishlistFormFromProps() {
+    wishlistForm.wishlist = normalizeWishlistItems(props.participant.wishlist);
+    wishlistForm.clothing_size = props.participant.clothing_size || '';
+    wishlistForm.shoe_size = props.participant.shoe_size || '';
+    wishlistForm.likes = props.participant.likes || '';
+    wishlistForm.dislikes = props.participant.dislikes || '';
+    wishlistForm.clearErrors();
+}
+
+function openEditWishlistModal() {
+    syncWishlistFormFromProps();
+    showEditWishlistModal.value = true;
+}
 
 function fireCelebrationConfetti() {
     try {
@@ -222,10 +249,26 @@ function revealFriend() {
 }
 
 function submitWishlist() {
+    wishlistForm.wishlist = wishlistForm.wishlist
+        .filter((item) => Boolean(item?.title?.trim()))
+        .map((item) => {
+            const rawUrl = (item.url || '').trim();
+            const normalizedUrl = rawUrl && !/^https?:\/\//i.test(rawUrl) && /^[^\s]+\.[^\s]{2,}/.test(rawUrl)
+                ? `https://${rawUrl}`
+                : rawUrl;
+            return {
+                title: item.title.trim(),
+                url: normalizedUrl,
+                notes: (item.notes || '').trim(),
+            };
+        });
+
     wishlistForm.put(route('secret.wishlist.update', props.participant.token), {
+        preserveScroll: true,
         onSuccess: () => {
             showEditWishlistModal.value = false;
-        }
+            syncWishlistFormFromProps();
+        },
     });
 }
 
@@ -1405,7 +1448,7 @@ onMounted(() => {
                     </div>
 
                     <button
-                        @click="showEditWishlistModal = true"
+                        @click="openEditWishlistModal"
                         type="button"
                         class="self-start sm:self-auto shrink-0 inline-flex items-center justify-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl text-xs font-bold text-slate-100 bg-slate-800 hover:bg-slate-700 transition-colors border border-slate-700 shadow-sm cursor-pointer whitespace-nowrap active:scale-95"
                     >
@@ -1463,80 +1506,129 @@ onMounted(() => {
         </div>
 
         <!-- MODAL: Editar Minha Própria Lista de Desejos com WishlistEditor -->
-        <div v-if="showEditWishlistModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
-            <div class="w-full max-w-lg rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-xl font-bold font-display text-white flex items-center gap-2">
-                        <Edit class="w-5 h-5 text-rose-500" />
-                        Editar Minha Lista de Presentes
-                    </h3>
-                    <button @click="showEditWishlistModal = false" class="text-slate-400 hover:text-white">
+        <div
+            v-if="showEditWishlistModal"
+            @click.self="showEditWishlistModal = false"
+            class="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-slate-950/75 backdrop-blur-sm"
+        >
+            <div class="w-full max-w-lg rounded-t-3xl sm:rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl flex flex-col max-h-[92dvh] overflow-hidden">
+                <!-- Fixed Modal Header -->
+                <div class="px-5 py-4 sm:px-6 sm:py-5 border-b border-slate-800/90 flex items-start justify-between gap-3 shrink-0 bg-slate-900">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold font-display text-white flex items-center gap-2">
+                            <Edit class="w-5 h-5 text-rose-500 shrink-0" />
+                            <span>Editar Minha Lista de Presentes</span>
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            Quem tirar você verá essas dicas na hora de escolher o presente.
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        @click="showEditWishlistModal = false"
+                        aria-label="Fechar modal"
+                        class="p-2 -mr-1 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors shrink-0 cursor-pointer"
+                    >
                         <X class="w-5 h-5" />
                     </button>
                 </div>
 
-                <form @submit.prevent="submitWishlist" class="space-y-4">
-                    <!-- Wishlist Editor with Link Support -->
-                    <div>
+                <!-- Scrollable Modal Body -->
+                <form @submit.prevent="submitWishlist" class="flex flex-col flex-1 min-h-0">
+                    <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6 custom-scrollbar">
+                        <!-- Wishlist Editor with Progressive Disclosure & Quick Ideas -->
                         <WishlistEditor v-model="wishlistForm.wishlist" />
-                    </div>
 
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1">Tamanho de Roupa</label>
-                            <input
-                                v-model="wishlistForm.clothing_size"
-                                type="text"
-                                placeholder="Ex: M, 42"
-                                class="w-full px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
-                            />
+                        <!-- Extra Preferences Section -->
+                        <div class="pt-5 border-t border-slate-800/80 space-y-4">
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-200">
+                                    Medidas e preferências (opcional)
+                                </h4>
+                                <p class="text-[11px] text-slate-400 mt-0.5">
+                                    Ajuda muito caso alguém queira te dar uma roupa, calçado ou lembrancinha surpresa.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="edit-clothing-size" class="block text-[11px] font-semibold text-slate-300 mb-1">
+                                        Tamanho de roupa
+                                    </label>
+                                    <input
+                                        id="edit-clothing-size"
+                                        v-model="wishlistForm.clothing_size"
+                                        type="text"
+                                        placeholder="Ex: M, GG, 42"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                                    />
+                                </div>
+                                <div>
+                                    <label for="edit-shoe-size" class="block text-[11px] font-semibold text-slate-300 mb-1">
+                                        Tamanho de calçado
+                                    </label>
+                                    <input
+                                        id="edit-shoe-size"
+                                        v-model="wishlistForm.shoe_size"
+                                        type="text"
+                                        placeholder="Ex: 38, 42/43"
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="edit-likes" class="block text-[11px] font-semibold text-slate-300 mb-1">
+                                    O que você adora?
+                                </label>
+                                <input
+                                    id="edit-likes"
+                                    v-model="wishlistForm.likes"
+                                    type="text"
+                                    placeholder="Ex: Café, séries, chocolate amargo, tecnologia..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                                />
+                            </div>
+
+                            <div>
+                                <label for="edit-dislikes" class="block text-[11px] font-semibold text-slate-300 mb-1">
+                                    O que você NÃO gosta ou tem alergia
+                                </label>
+                                <input
+                                    id="edit-dislikes"
+                                    v-model="wishlistForm.dislikes"
+                                    type="text"
+                                    placeholder="Ex: Lactose, cheiros fortes, cor amarela..."
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                                />
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1">Tamanho de Calçado</label>
-                            <input
-                                v-model="wishlistForm.shoe_size"
-                                type="text"
-                                placeholder="Ex: 40"
-                                class="w-full px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
-                            />
+                    </div>
+
+                    <!-- Fixed Modal Footer (Always Visible) -->
+                    <div class="px-5 py-4 sm:px-6 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between gap-3 shrink-0">
+                        <span class="text-xs font-medium text-slate-400">
+                            {{ validWishlistCount }} {{ validWishlistCount === 1 ? 'presente na lista' : 'presentes na lista' }}
+                        </span>
+
+                        <div class="flex items-center gap-2.5">
+                            <button
+                                type="button"
+                                @click="showEditWishlistModal = false"
+                                class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                            >
+                                Cancelar
+                            </button>
+                            <button
+                                type="submit"
+                                :disabled="wishlistForm.processing"
+                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 shadow-lg shadow-rose-900/30 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                            >
+                                <Loader2 v-if="wishlistForm.processing" class="w-4 h-4 animate-spin" />
+                                <Check v-else class="w-4 h-4" />
+                                <span>{{ wishlistForm.processing ? 'Salvando...' : 'Salvar Lista' }}</span>
+                            </button>
                         </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1">O que você adora?</label>
-                        <input
-                            v-model="wishlistForm.likes"
-                            type="text"
-                            placeholder="Ex: Séries, café, chocolate amargo"
-                            class="w-full px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
-                        />
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-200 mb-1">O que você NÃO gosta / Alergia</label>
-                        <input
-                            v-model="wishlistForm.dislikes"
-                            type="text"
-                            placeholder="Ex: Lactose, cheiros fortes"
-                            class="w-full px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
-                        />
-                    </div>
-
-                    <div class="pt-3 flex justify-end gap-3 border-t border-slate-800">
-                        <button
-                            type="button"
-                            @click="showEditWishlistModal = false"
-                            class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white"
-                        >
-                            Cancelar
-                        </button>
-                        <button
-                            type="submit"
-                            :disabled="wishlistForm.processing"
-                            class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-amber-500 shadow-md"
-                        >
-                            {{ wishlistForm.processing ? 'Salvando...' : 'Salvar Minha Lista' }}
-                        </button>
                     </div>
                 </form>
             </div>

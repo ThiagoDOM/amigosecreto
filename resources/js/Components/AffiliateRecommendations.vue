@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue';
-import { ShoppingBag, Truck, ExternalLink, Info, Gift, Tag } from 'lucide-vue-next';
+import { ShoppingBag, Truck, ExternalLink, Gift, Tag } from 'lucide-vue-next';
+import AffiliateDisclosure from '@/Components/AffiliateDisclosure.vue';
 
 const props = defineProps({
     friendName: {
@@ -123,12 +124,8 @@ const displaySubtitle = computed(() => {
             </div>
 
             <!-- Mandatory Transparent Affiliate Disclaimer Notice -->
-            <div class="pt-3 border-t border-slate-800/80 flex items-start gap-2.5 text-[11px] text-slate-400 leading-relaxed">
-                <Info class="w-4 h-4 text-amber-400/90 shrink-0 mt-0.5" />
-                <div>
-                    <span class="font-bold text-slate-300">Aviso de Transparência:</span>
-                    Os links acima são de parceiros afiliados. Comprando por eles, você paga o mesmo valor (aproveitando os mesmos descontos e cupons) e o <strong>GiftMatch</strong> recebe uma pequena comissão das lojas parceiras, ajudando a manter nossa plataforma gratuita, rápida e sem cobranças para você e seus amigos! ❤️
-                </div>
+            <div class="pt-3 border-t border-slate-800/80">
+                <AffiliateDisclosure />
             </div>
         </div>
     </div>

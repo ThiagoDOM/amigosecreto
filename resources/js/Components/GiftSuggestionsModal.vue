@@ -11,9 +11,9 @@ import {
     Search, 
     Filter,
     DollarSign,
-    Info,
     Check
 } from 'lucide-vue-next';
+import AffiliateDisclosure from '@/Components/AffiliateDisclosure.vue';
 import { parseWishlist, formatCurrency } from '@/Utils/formatters';
 import { getTheme, buildStoreSearchUrls } from '@/Utils/themes';
 
@@ -414,11 +414,8 @@ function close() {
                 </div>
 
                 <!-- Transparency Note -->
-                <div class="flex items-start gap-2.5 text-[11px] text-slate-400 leading-relaxed pt-1">
-                    <Info class="w-4 h-4 text-amber-400/80 shrink-0 mt-0.5" />
-                    <span>
-                        <strong class="text-slate-300">Transparência:</strong> Os links acima direcionam para lojas parceiras. Você paga o mesmo valor (aproveitando os mesmos descontos e cupons) e o GiftMatch recebe uma pequena comissão para manter o serviço 100% gratuito.
-                    </span>
+                <div class="pt-1">
+                    <AffiliateDisclosure />
                 </div>
             </div>
 
